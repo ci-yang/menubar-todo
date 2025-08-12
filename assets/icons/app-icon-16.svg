@@ -1,0 +1,43 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simplified version for small size -->
+  <rect x="2" y="2" width="12" height="12" rx="1" ry="1" 
+        fill="none" 
+        stroke="currentColor" 
+        stroke-width="1" 
+        opacity="0.8"/>
+  
+  <!-- First task with checkmark -->
+  <circle cx="5" cy="5.5" r="1" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1"/>
+  <path d="M4.2 5.5 L4.8 6.1 L5.8 5.1" 
+        fill="none" 
+        stroke="currentColor" 
+        stroke-width="1" 
+        stroke-linecap="round"/>
+  <line x1="7.5" y1="5.5" x2="12" y2="5.5" 
+        stroke="currentColor" 
+        stroke-width="1" 
+        stroke-linecap="round"/>
+  
+  <!-- Second task -->
+  <circle cx="5" cy="8" r="1" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1"/>
+  <line x1="7.5" y1="8" x2="12" y2="8" 
+        stroke="currentColor" 
+        stroke-width="1" 
+        stroke-linecap="round"/>
+  
+  <!-- Third task -->
+  <circle cx="5" cy="10.5" r="1" 
+          fill="none" 
+          stroke="currentColor" 
+          stroke-width="1"/>
+  <line x1="7.5" y1="10.5" x2="12" y2="10.5" 
+        stroke="currentColor" 
+        stroke-width="1" 
+        stroke-linecap="round"/>
+</svg>

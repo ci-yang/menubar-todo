@@ -1,0 +1,220 @@
+/**
+ * Popover window styles (Menu Bar dropdown)
+ */
+
+:root {
+  --bg-primary: rgba(255, 255, 255, 0.98);
+  --bg-secondary: #f5f5f7;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --border-color: #d2d2d7;
+  --primary-color: #007aff;
+  --success-color: #34c759;
+  --high-priority: #ff3b30;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: rgba(28, 28, 30, 0.98);
+    --bg-secondary: #2c2c2e;
+    --text-primary: #ffffff;
+    --text-secondary: #98989d;
+    --border-color: #38383a;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background-color: transparent;
+  color: var(--text-primary);
+  user-select: none;
+  margin: 0;
+  padding: 0;
+}
+
+.popover-container {
+  width: 320px;
+  height: 480px;
+  background-color: var(--bg-primary);
+  backdrop-filter: blur(20px);
+  border-radius: 10px;
+  box-shadow: 0 5px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.popover-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.view-mode {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+  background-color: var(--bg-primary);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.popover-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 20px;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.link-button:hover {
+  opacity: 0.7;
+}
+
+.task-list-compact {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.task-item-compact {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.task-item-compact:hover {
+  background-color: var(--border-color);
+}
+
+.task-item-compact.completed {
+  opacity: 0.5;
+}
+
+.task-item-compact.completed .task-title {
+  text-decoration: line-through;
+}
+
+.task-checkbox {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.task-title {
+  flex: 1;
+  font-size: 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 8px;
+}
+
+.priority-badge.high {
+  background-color: var(--high-priority);
+  color: white;
+}
+
+.popover-footer {
+  padding: 15px 20px;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.open-main-btn {
+  width: 100%;
+  padding: 10px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.open-main-btn:hover {
+  opacity: 0.9;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}

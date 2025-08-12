@@ -1,0 +1,39 @@
+appId: com.yourcompany.todolist
+productName: To Do List
+directories:
+  output: release/${version}
+  buildResources: build
+files:
+  - out
+  - assets/**/*
+  - "!out/**/*.map"
+  - "!node_modules/**/*.map"
+extraResources:
+  - from: assets
+    to: assets
+mac:
+  icon: build/icon.icns
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    LSUIElement: true # This makes it a menu bar app without dock icon
+dmg:
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  contents:
+    - x: 410
+      y: 150
+      type: link
+      path: /Applications
+    - x: 130
+      y: 150
+      type: file
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+publish:
+  provider: generic
+  url: https://example.com
