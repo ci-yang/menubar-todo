@@ -40,10 +40,9 @@ todo-list-mac/
 ├── tsconfig.json               # TypeScript configuration
 ├── electron.config.js          # Electron builder configuration
 ├── /design-spec/               # UI/UX design specifications
-│   ├── wireframes/            # Application wireframes
-│   ├── design-system.md       # Colors, typography, spacing
+│   ├── wireframes/            # HTML interactive wireframes
 │   ├── user-flows.md          # User interaction flows
-│   └── mockups/               # Visual mockups
+│   └── README.md              # Design documentation overview
 ├── /src/
 │   ├── main/                  # Electron main process
 │   │   ├── index.ts          # Main entry point
@@ -60,6 +59,14 @@ todo-list-mac/
 ├── /assets/                   # Icons and images
 │   ├── icons/                # App icons
 │   └── images/               # UI images
+├── /specs/                    # Project specifications
+│   ├── user-stories/          # User stories with inline design specs
+│   │   ├── phase-1/          # MVP user stories (8 files)
+│   │   ├── phase-2/          # Enhanced features (29 files)
+│   │   └── dependencies.md   # Story dependencies map
+│   ├── user-stories-priority.md  # Consolidated stories & priorities
+│   ├── priority.md           # Sprint planning & tracking
+│   └── PRD.md                # Product requirements document
 ├── /dist/                     # Built application
 └── /release/                  # Packaged releases
 ```
@@ -151,22 +158,28 @@ npm run format           # Format with Prettier
 
 ## User Stories
 
-### Phase 1 (MVP)
-1. **US-1.1**: Display Menu Bar icon
-2. **US-1.2**: Open/close popover window
-3. **US-2.1**: Switch between time views
-4. **US-2.2**: View daily tasks
-5. **US-3.1**: Mark tasks as complete
-6. **US-4.1**: Open main application window
-7. **US-4.2**: Add new tasks
-8. **US-5.1**: Auto-save data
+### Phase 1 (MVP) - 8 Core Stories
+1. **US-1.1**: 顯示選單列圖示
+2. **US-1.2**: 切換彈出視窗
+3. **US-2.2**: 主視窗檢視每日任務
+4. **US-3.3**: Popup 快速新增任務
+5. **US-4.1**: 開啟主應用視窗
+6. **US-5.1**: 自動儲存資料
+7. **US-6.1**: 主視窗編輯任務
+8. **US-6.2**: 主視窗刪除任務
 
-### Phase 2
-1. **US-2.3**: View weekly tasks
-2. **US-2.4**: View monthly tasks
-3. **US-3.2**: Unmark completed tasks
-4. **US-4.3**: Input validation
-5. **US-5.2**: Empty state displays
+### Phase 2 (Enhanced Features) - 29 Stories
+Includes advanced features like:
+- 檢視切換控制、週/月檢視
+- 任務狀態管理、完整表單驗證
+- 搜尋、篩選、排序功能
+- 提醒與通知系統
+- 全域鍵盤快捷鍵
+- 分類與標籤系統
+- iCloud 同步
+- 資料匯出與統計
+
+*Full user stories with acceptance criteria and design specifications are available in `/specs/user-stories/`*
 
 ## Design Guidelines
 
@@ -175,6 +188,16 @@ npm run format           # Format with Prettier
 - Use native macOS UI patterns
 - Maintain 60fps performance
 - Keep memory usage under 50MB
+
+### Design Documentation
+
+Design specifications are embedded directly within each user story for better context:
+- Visual specs (colors, typography, spacing) are included inline
+- Interactive wireframes are available in `/design-spec/wireframes/`
+- User flows documented in `/design-spec/user-flows.md`
+- Each user story in `/specs/user-stories/` contains its own design requirements
+
+This approach ensures developers have all necessary design information alongside functional requirements.
 
 ## Testing
 

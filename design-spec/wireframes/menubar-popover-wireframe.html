@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Bar Popover Wireframe - macOS To-Do App</title>
+    <style>
+        /* Design Tokens */
+        :root {
+            /* Light Mode Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #e5e5e7;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --text-tertiary: #6e6e73;
+            --border-primary: #d2d2d7;
+            --border-secondary: #f5f5f7;
+            --accent-blue: #007aff;
+            --accent-blue-hover: #0056cc;
+            --success-green: #34c759;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.1);
+            
+            /* Typography */
+            --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            --font-size-xs: 11px;
+            --font-size-sm: 12px;
+            --font-size-base: 13px;
+            --font-size-lg: 14px;
+            --font-weight-regular: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            
+            /* Spacing */
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-6: 24px;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --radius-xl: 12px;
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Dark Mode Colors */
+        [data-theme="dark"] {
+            --bg-primary: #1e1e1e;
+            --bg-secondary: #2a2a2a;
+            --bg-tertiary: #3a3a3a;
+            --text-primary: #ffffff;
+            --text-secondary: #98989d;
+            --text-tertiary: #86868b;
+            --border-primary: #424242;
+            --border-secondary: #2a2a2a;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-light: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-system);
+            font-size: var(--font-size-base);
+            color: var(--text-primary);
+            background: var(--bg-secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Main Popover Container */
+        .popover-container {
+            width: 320px;
+            height: 480px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header Section - 48px */
+        .header {
+            height: 48px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-4);
+            flex-shrink: 0;
+        }
+
+        /* Segmented Control */
+        .segmented-control {
+            display: flex;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            padding: 2px;
+            gap: 1px;
+        }
+
+        .segment-button {
+            padding: var(--space-1) var(--space-3);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            min-width: 52px;
+            text-align: center;
+        }
+
+        .segment-button:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .segment-button.active {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-light);
+        }
+
+        /* Settings Button */
+        .settings-button {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .settings-button:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        /* Content Area - 380px */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+            background: var(--bg-primary);
+        }
+
+        .content-area::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .content-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .content-area::-webkit-scrollbar-thumb {
+            background: var(--border-primary);
+            border-radius: 3px;
+        }
+
+        .content-area::-webkit-scrollbar-thumb:hover {
+            background: var(--text-tertiary);
+        }
+
+        /* Task List */
+        .task-list {
+            padding: var(--space-2) 0;
+        }
+
+        .task-group {
+            margin-bottom: var(--space-4);
+        }
+
+        .task-group-header {
+            padding: var(--space-2) var(--space-4);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-secondary);
+            border-bottom: 1px solid var(--border-secondary);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+            border-bottom: 1px solid var(--border-secondary);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+        }
+
+        .task-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .task-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-primary);
+            border-radius: 50%;
+            margin-right: var(--space-3);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .task-checkbox:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .task-checkbox.completed {
+            background: var(--success-green);
+            border-color: var(--success-green);
+        }
+
+        .task-checkbox.completed::after {
+            content: '✓';
+            color: white;
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .task-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .task-title {
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-regular);
+            color: var(--text-primary);
+            line-height: 1.3;
+            margin-bottom: 2px;
+            transition: all var(--transition-fast);
+        }
+
+        .task-item.completed .task-title {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .task-time {
+            font-size: var(--font-size-xs);
+            color: var(--text-secondary);
+            font-weight: var(--font-weight-regular);
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: var(--space-6);
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--space-4);
+            font-size: 20px;
+            color: var(--text-tertiary);
+        }
+
+        .empty-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-medium);
+            color: var(--text-primary);
+            margin-bottom: var(--space-2);
+        }
+
+        .empty-description {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            line-height: 1.4;
+            max-width: 200px;
+        }
+
+        /* Footer Section - 52px */
+        .footer {
+            height: 52px;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border-secondary);
+            padding: var(--space-2) var(--space-4);
+            display: flex;
+            gap: var(--space-2);
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .quick-add-input {
+            flex: 1;
+            padding: var(--space-2) var(--space-3);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: var(--font-size-sm);
+            font-family: var(--font-system);
+            transition: all var(--transition-fast);
+        }
+
+        .quick-add-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: var(--bg-primary);
+        }
+
+        .quick-add-input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        .manage-button {
+            padding: var(--space-2) var(--space-3);
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: background-color var(--transition-fast);
+            white-space: nowrap;
+        }
+
+        .manage-button:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        /* View Content - Hidden by default */
+        .view-content {
+            display: none;
+            height: 100%;
+        }
+
+        .view-content.active {
+            display: block;
+        }
+
+        /* Theme Toggle (Dev Tool) */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: var(--space-2) var(--space-3);
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        /* Annotations */
+        .annotation {
+            position: absolute;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 2px 6px;
+            font-size: 10px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .annotation.header-height {
+            top: 0;
+            right: -60px;
+        }
+
+        .annotation.content-height {
+            top: 50%;
+            right: -80px;
+            transform: translateY(-50%);
+        }
+
+        .annotation.footer-height {
+            bottom: 0;
+            right: -60px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Toggle (Development Tool) -->
+    <button class="theme-toggle" onclick="toggleTheme()">Toggle Dark Mode</button>
+
+    <div class="popover-container">
+        <!-- Annotations for dimensions -->
+        <div class="annotation header-height">48px</div>
+        <div class="annotation content-height">380px</div>
+        <div class="annotation footer-height">52px</div>
+
+        <!-- Header Section -->
+        <header class="header">
+            <div class="segmented-control">
+                <button class="segment-button active" data-view="daily">Daily</button>
+                <button class="segment-button" data-view="weekly">Weekly</button>
+                <button class="segment-button" data-view="monthly">Monthly</button>
+            </div>
+            <button class="settings-button" title="Settings">
+                ⚙️
+            </button>
+        </header>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <!-- Daily View -->
+            <div class="view-content active" id="daily-view">
+                <div class="task-list">
+                    <div class="task-group">
+                        <div class="task-group-header">Today - January 8</div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Review design mockups</div>
+                                <div class="task-time">9:00 AM</div>
+                            </div>
+                        </div>
+                        <div class="task-item completed">
+                            <div class="task-checkbox completed"></div>
+                            <div class="task-content">
+                                <div class="task-title">Morning standup meeting</div>
+                                <div class="task-time">10:00 AM</div>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Code review for new feature</div>
+                                <div class="task-time">2:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="task-group">
+                        <div class="task-group-header">Overdue</div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Update documentation</div>
+                                <div class="task-time">Yesterday</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly View -->
+            <div class="view-content" id="weekly-view">
+                <div class="task-list">
+                    <div class="task-group">
+                        <div class="task-group-header">This Week - Jan 6-12</div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Prepare quarterly presentation</div>
+                                <div class="task-time">Friday</div>
+                            </div>
+                        </div>
+                        <div class="task-item completed">
+                            <div class="task-checkbox completed"></div>
+                            <div class="task-content">
+                                <div class="task-title">Team planning session</div>
+                                <div class="task-time">Monday</div>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Client feedback review</div>
+                                <div class="task-time">Wednesday</div>
+                            </div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox"></div>
+                            <div class="task-content">
+                                <div class="task-title">Deploy to staging</div>
+                                <div class="task-time">Thursday</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly View -->
+            <div class="view-content" id="monthly-view">
+                <div class="empty-state">
+                    <div class="empty-icon">📅</div>
+                    <div class="empty-title">No Monthly Tasks</div>
+                    <div class="empty-description">You haven't created any monthly recurring tasks yet. Add one from the main window.</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="footer">
+            <input type="text" class="quick-add-input" placeholder="Quick add task...">
+            <button class="manage-button">Manage Todos</button>
+        </footer>
+    </div>
+
+    <script>
+        // Theme management
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Initialize theme from localStorage
+        function initializeTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+        }
+
+        // View switching functionality
+        function switchView(viewName) {
+            // Update segment buttons
+            const segments = document.querySelectorAll('.segment-button');
+            segments.forEach(segment => {
+                segment.classList.remove('active');
+                if (segment.getAttribute('data-view') === viewName) {
+                    segment.classList.add('active');
+                }
+            });
+
+            // Update view content
+            const views = document.querySelectorAll('.view-content');
+            views.forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(`${viewName}-view`).classList.add('active');
+        }
+
+        // Task completion toggle
+        function toggleTaskCompletion(taskItem) {
+            const checkbox = taskItem.querySelector('.task-checkbox');
+            const isCompleted = taskItem.classList.contains('completed');
+            
+            if (isCompleted) {
+                taskItem.classList.remove('completed');
+                checkbox.classList.remove('completed');
+            } else {
+                taskItem.classList.add('completed');
+                checkbox.classList.add('completed');
+            }
+        }
+
+        // Quick add functionality
+        function handleQuickAdd(event) {
+            if (event.key === 'Enter' && event.target.value.trim()) {
+                // In a real app, this would add the task to the current view
+                alert(`Adding task: "${event.target.value}"`);
+                event.target.value = '';
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTheme();
+
+            // Segment control listeners
+            const segments = document.querySelectorAll('.segment-button');
+            segments.forEach(segment => {
+                segment.addEventListener('click', function() {
+                    const viewName = this.getAttribute('data-view');
+                    switchView(viewName);
+                });
+            });
+
+            // Task item listeners
+            const taskItems = document.querySelectorAll('.task-item');
+            taskItems.forEach(taskItem => {
+                taskItem.addEventListener('click', function(e) {
+                    // Only toggle completion if clicking on the item itself or checkbox
+                    if (e.target.classList.contains('task-checkbox') || 
+                        e.target.classList.contains('task-item') ||
+                        e.target.classList.contains('task-title') ||
+                        e.target.classList.contains('task-time')) {
+                        toggleTaskCompletion(this);
+                    }
+                });
+            });
+
+            // Quick add input listener
+            const quickAddInput = document.querySelector('.quick-add-input');
+            quickAddInput.addEventListener('keypress', handleQuickAdd);
+
+            // Manage button listener
+            const manageButton = document.querySelector('.manage-button');
+            manageButton.addEventListener('click', function() {
+                alert('Opening main window...');
+            });
+
+            // Settings button listener
+            const settingsButton = document.querySelector('.settings-button');
+            settingsButton.addEventListener('click', function() {
+                alert('Opening settings...');
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                alert('Popover would close now');
+            }
+            
+            // Tab navigation between views
+            if (event.key === 'Tab' && event.shiftKey) {
+                event.preventDefault();
+                const activeSegment = document.querySelector('.segment-button.active');
+                const segments = Array.from(document.querySelectorAll('.segment-button'));
+                const currentIndex = segments.indexOf(activeSegment);
+                const prevIndex = currentIndex > 0 ? currentIndex - 1 : segments.length - 1;
+                switchView(segments[prevIndex].getAttribute('data-view'));
+            } else if (event.key === 'Tab' && !event.shiftKey && event.target.classList.contains('segment-button')) {
+                event.preventDefault();
+                const activeSegment = document.querySelector('.segment-button.active');
+                const segments = Array.from(document.querySelectorAll('.segment-button'));
+                const currentIndex = segments.indexOf(activeSegment);
+                const nextIndex = currentIndex < segments.length - 1 ? currentIndex + 1 : 0;
+                switchView(segments[nextIndex].getAttribute('data-view'));
+            }
+        });
+    </script>
+</body>
+</html>

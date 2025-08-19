@@ -14,7 +14,7 @@ When working on UI/UX design for this project:
 
 1. **Output Location**: Save all design deliverables to `/design-spec/`
    - Wireframes → `/design-spec/wireframes/`
-   - Design system → `/design-spec/design-system.md`
+   - Design system → Design specifications are integrated into `/specs/user-stories/` files
    - User flows → `/design-spec/user-flows.md`
    - Visual mockups → `/design-spec/mockups/`
 

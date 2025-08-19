@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Main Window Wireframe</title>
+    <style>
+        :root {
+            /* Light mode colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f7;
+            --bg-tertiary: #ebebeb;
+            --text-primary: #1d1d1f;
+            --text-secondary: #515154;
+            --text-tertiary: #86868b;
+            --border-color: #d2d2d7;
+            --accent-blue: #007aff;
+            --accent-blue-hover: #0056b3;
+            --accent-green: #30d158;
+            --accent-red: #ff453a;
+            --accent-orange: #ff9500;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+            --shadow-medium: rgba(0, 0, 0, 0.15);
+            --sidebar-bg: #f5f5f7;
+            --input-bg: #ffffff;
+            --modal-bg: rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1c1c1e;
+            --bg-secondary: #2c2c2e;
+            --bg-tertiary: #3a3a3c;
+            --text-primary: #ffffff;
+            --text-secondary: #ebebf5;
+            --text-tertiary: #8e8e93;
+            --border-color: #38383a;
+            --accent-blue: #0a84ff;
+            --accent-blue-hover: #409cff;
+            --accent-green: #32d74b;
+            --accent-red: #ff6961;
+            --accent-orange: #ff9f0a;
+            --shadow-light: rgba(0, 0, 0, 0.3);
+            --shadow-medium: rgba(0, 0, 0, 0.4);
+            --sidebar-bg: #2c2c2e;
+            --input-bg: #1c1c1e;
+            --modal-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        /* Window Chrome */
+        .window {
+            width: 100vw;
+            height: 100vh;
+            min-width: 600px;
+            min-height: 400px;
+            background: var(--bg-primary);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--shadow-medium);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-bar {
+            height: 28px;
+            background: var(--bg-primary);
+            border-radius: 10px 10px 0 0;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            position: relative;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .traffic-lights {
+            display: flex;
+            gap: 8px;
+            position: absolute;
+            left: 12px;
+        }
+
+        .traffic-light {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .traffic-light.close { background: #ff5f56; }
+        .traffic-light.minimize { background: #ffbd2e; }
+        .traffic-light.maximize { background: #27ca3f; }
+
+        .traffic-light:hover {
+            transform: scale(1.1);
+        }
+
+        .window-title {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* Toolbar */
+        .toolbar {
+            height: 56px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-blue-hover);
+        }
+
+        .search-field {
+            flex: 1;
+            max-width: 300px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+        }
+
+        .filter-dropdown {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .theme-toggle {
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Main Layout */
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 16px 0;
+            overflow-y: auto;
+        }
+
+        .sidebar-section {
+            margin-bottom: 24px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0 16px 8px;
+        }
+
+        .sidebar-item {
+            padding: 8px 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .sidebar-item.active {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .sidebar-count {
+            background: var(--text-tertiary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .sidebar-item.active .sidebar-count {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Task List */
+        .task-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-primary);
+        }
+
+        .task-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .task-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .sort-options {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .task-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .task-item {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .task-item:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--shadow-light);
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .task-checkbox.checked {
+            background: var(--accent-green);
+            border-color: var(--accent-green);
+            color: white;
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .task-meta {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .task-date {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .task-repeat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .task-actions {
+            opacity: 0;
+            display: flex;
+            gap: 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .task-item:hover .task-actions {
+            opacity: 1;
+        }
+
+        .task-action {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .task-action:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .task-action.delete:hover {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--modal-bg);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-primary);
+            border-radius: 12px;
+            width: 480px;
+            max-width: 90vw;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: 0 20px 40px var(--shadow-medium);
+        }
+
+        .modal-header {
+            padding: 20px 20px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+            font-size: 16px;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 40px;
+        }
+
+        .empty-icon {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .empty-description {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 180px;
+            }
+            
+            .search-field {
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .toolbar {
+                padding: 0 12px;
+                gap: 8px;
+            }
+            
+            .btn {
+                padding: 6px 12px;
+                font-size: 13px;
+            }
+        }
+
+        /* Icons */
+        .icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .icon-small {
+            width: 12px;
+            height: 12px;
+        }
+
+        /* Animation */
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .completed .task-title {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .overdue .task-date {
+            color: var(--accent-red);
+        }
+
+        .today .task-date {
+            color: var(--accent-orange);
+        }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="window">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="traffic-lights">
+                <div class="traffic-light close"></div>
+                <div class="traffic-light minimize"></div>
+                <div class="traffic-light maximize"></div>
+            </div>
+            <div class="window-title">To-Do List</div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <button class="btn btn-primary" onclick="openAddTaskModal()">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                Add Task
+            </button>
+            
+            <div class="search-field">
+                <svg class="search-icon icon" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" class="search-input" placeholder="Search tasks..." id="searchInput">
+            </div>
+            
+            <select class="filter-dropdown" id="viewFilter">
+                <option value="all">All Tasks</option>
+                <option value="today">Today</option>
+                <option value="week">This Week</option>
+                <option value="overdue">Overdue</option>
+                <option value="completed">Completed</option>
+            </select>
+            
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <path d="M12 18c-.89 0-1.74-.19-2.5-.54C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.46C10.26 6.19 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Views</div>
+                    <div class="sidebar-item active" data-filter="all">
+                        <span>All Tasks</span>
+                        <span class="sidebar-count">8</span>
+                    </div>
+                    <div class="sidebar-item" data-filter="today">
+                        <span>Today</span>
+                        <span class="sidebar-count">3</span>
+                    </div>
+                    <div class="sidebar-item" data-filter="week">
+                        <span>This Week</span>
+                        <span class="sidebar-count">5</span>
+                    </div>
+                    <div class="sidebar-item" data-filter="overdue">
+                        <span>Overdue</span>
+                        <span class="sidebar-count">1</span>
+                    </div>
+                    <div class="sidebar-item" data-filter="completed">
+                        <span>Completed</span>
+                        <span class="sidebar-count">12</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Categories</div>
+                    <div class="sidebar-item" data-category="work">
+                        <span>Work</span>
+                        <span class="sidebar-count">4</span>
+                    </div>
+                    <div class="sidebar-item" data-category="personal">
+                        <span>Personal</span>
+                        <span class="sidebar-count">3</span>
+                    </div>
+                    <div class="sidebar-item" data-category="shopping">
+                        <span>Shopping</span>
+                        <span class="sidebar-count">1</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Stats</div>
+                    <div style="padding: 0 16px; font-size: 13px; color: var(--text-secondary);">
+                        <div style="margin-bottom: 4px;">Completed today: 4</div>
+                        <div style="margin-bottom: 4px;">This week: 18</div>
+                        <div>Streak: 7 days</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Area -->
+            <div class="task-area">
+                <div class="task-header">
+                    <h2 id="currentView">All Tasks</h2>
+                    <div class="sort-options">
+                        <select onchange="sortTasks(this.value)" style="border: none; background: none; color: inherit;">
+                            <option value="date">Sort by Date</option>
+                            <option value="title">Sort by Title</option>
+                            <option value="priority">Sort by Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="task-list" id="taskList">
+                    <!-- Sample Tasks -->
+                    <div class="task-item fade-in today" data-category="work" data-date="2025-08-06" data-title="finish quarterly report">
+                        <div class="task-checkbox" onclick="toggleTask(this)">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">Finish quarterly report</div>
+                            <div class="task-meta">
+                                <div class="task-date">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    </svg>
+                                    Today
+                                </div>
+                                <div class="task-repeat">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                                    </svg>
+                                    None
+                                </div>
+                                <span>Work</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-action" onclick="editTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="task-action delete" onclick="deleteTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-item fade-in today" data-category="personal" data-date="2025-08-06" data-title="grocery shopping">
+                        <div class="task-checkbox" onclick="toggleTask(this)">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">Grocery shopping</div>
+                            <div class="task-meta">
+                                <div class="task-date">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    </svg>
+                                    Today
+                                </div>
+                                <div class="task-repeat">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                                    </svg>
+                                    Weekly
+                                </div>
+                                <span>Personal</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-action" onclick="editTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="task-action delete" onclick="deleteTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-item fade-in completed" data-category="work" data-date="2025-08-05" data-title="team meeting">
+                        <div class="task-checkbox checked" onclick="toggleTask(this)">
+                            <svg class="icon icon-small" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">Team meeting</div>
+                            <div class="task-meta">
+                                <div class="task-date">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    </svg>
+                                    Yesterday
+                                </div>
+                                <div class="task-repeat">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                                    </svg>
+                                    Weekly
+                                </div>
+                                <span>Work</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-action" onclick="editTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="task-action delete" onclick="deleteTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-item fade-in overdue" data-category="personal" data-date="2025-08-04" data-title="book doctor appointment">
+                        <div class="task-checkbox" onclick="toggleTask(this)">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">Book doctor appointment</div>
+                            <div class="task-meta">
+                                <div class="task-date">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    </svg>
+                                    2 days ago
+                                </div>
+                                <div class="task-repeat">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                                    </svg>
+                                    None
+                                </div>
+                                <span>Personal</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-action" onclick="editTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="task-action delete" onclick="deleteTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="task-item fade-in" data-category="work" data-date="2025-08-08" data-title="project review">
+                        <div class="task-checkbox" onclick="toggleTask(this)">
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">Project review meeting</div>
+                            <div class="task-meta">
+                                <div class="task-date">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                                    </svg>
+                                    Aug 8
+                                </div>
+                                <div class="task-repeat">
+                                    <svg class="icon icon-small" viewBox="0 0 24 24">
+                                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                                    </svg>
+                                    Monthly
+                                </div>
+                                <span>Work</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="task-action" onclick="editTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                                </svg>
+                            </button>
+                            <button class="task-action delete" onclick="deleteTask(this)">
+                                <svg class="icon icon-small" viewBox="0 0 24 24">
+                                    <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Task Modal -->
+    <div class="modal-overlay" id="taskModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add New Task</h3>
+                <button class="modal-close" onclick="closeTaskModal()">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label class="form-label" for="taskTitle">Task Title *</label>
+                        <input type="text" id="taskTitle" class="form-input" placeholder="Enter task title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="taskDate">Due Date *</label>
+                        <input type="date" id="taskDate" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="taskTime">Due Time</label>
+                        <input type="time" id="taskTime" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="taskRepeat">Repeat</label>
+                        <select id="taskRepeat" class="form-select">
+                            <option value="none">None</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="taskCategory">Category</label>
+                        <select id="taskCategory" class="form-select">
+                            <option value="personal">Personal</option>
+                            <option value="work">Work</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="health">Health</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="taskNotes">Notes</label>
+                        <textarea id="taskNotes" class="form-textarea" placeholder="Additional notes..."></textarea>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" onclick="saveTask()">Save Task</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTheme = 'light';
+        let currentFilter = 'all';
+        let currentTask = null;
+        
+        // Initialize today's date
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('taskDate').value = today;
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+        }
+
+        // Filter functions
+        function filterTasks(filter) {
+            const tasks = document.querySelectorAll('.task-item');
+            const today = new Date().toISOString().split('T')[0];
+            
+            tasks.forEach(task => {
+                let show = false;
+                const taskDate = task.getAttribute('data-date');
+                const taskCategory = task.getAttribute('data-category');
+                const isCompleted = task.classList.contains('completed');
+                const taskDateObj = new Date(taskDate);
+                const todayObj = new Date(today);
+                
+                switch(filter) {
+                    case 'all':
+                        show = !isCompleted;
+                        break;
+                    case 'today':
+                        show = taskDate === today && !isCompleted;
+                        break;
+                    case 'week':
+                        const weekFromNow = new Date(todayObj.getTime() + 7 * 24 * 60 * 60 * 1000);
+                        show = taskDateObj <= weekFromNow && taskDateObj >= todayObj && !isCompleted;
+                        break;
+                    case 'overdue':
+                        show = taskDateObj < todayObj && !isCompleted;
+                        break;
+                    case 'completed':
+                        show = isCompleted;
+                        break;
+                    default:
+                        if (filter.startsWith('category-')) {
+                            const category = filter.replace('category-', '');
+                            show = taskCategory === category;
+                        }
+                }
+                
+                task.style.display = show ? 'flex' : 'none';
+            });
+            
+            updateViewTitle(filter);
+        }
+
+        function updateViewTitle(filter) {
+            const titleMap = {
+                'all': 'All Tasks',
+                'today': 'Today',
+                'week': 'This Week', 
+                'overdue': 'Overdue',
+                'completed': 'Completed'
+            };
+            
+            document.getElementById('currentView').textContent = titleMap[filter] || filter;
+        }
+
+        // Sidebar interactions
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.sidebar-item')) {
+                const item = e.target.closest('.sidebar-item');
+                const filter = item.getAttribute('data-filter') || 'category-' + item.getAttribute('data-category');
+                
+                if (filter) {
+                    // Update active state
+                    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    // Filter tasks
+                    currentFilter = filter;
+                    filterTasks(filter);
+                    
+                    // Update dropdown
+                    const dropdown = document.getElementById('viewFilter');
+                    if (dropdown.querySelector(`option[value="${filter}"]`)) {
+                        dropdown.value = filter;
+                    }
+                }
+            }
+        });
+
+        // Dropdown filter
+        document.getElementById('viewFilter').addEventListener('change', function(e) {
+            const filter = e.target.value;
+            currentFilter = filter;
+            filterTasks(filter);
+            
+            // Update sidebar active state
+            document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+            const sidebarItem = document.querySelector(`.sidebar-item[data-filter="${filter}"]`);
+            if (sidebarItem) {
+                sidebarItem.classList.add('active');
+            }
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const query = e.target.value.toLowerCase();
+            const tasks = document.querySelectorAll('.task-item');
+            
+            tasks.forEach(task => {
+                const title = task.getAttribute('data-title').toLowerCase();
+                const visible = title.includes(query);
+                task.style.display = visible ? 'flex' : 'none';
+            });
+        });
+
+        // Task actions
+        function toggleTask(checkbox) {
+            const task = checkbox.closest('.task-item');
+            const isCompleted = checkbox.classList.contains('checked');
+            
+            if (isCompleted) {
+                checkbox.classList.remove('checked');
+                checkbox.innerHTML = '';
+                task.classList.remove('completed');
+            } else {
+                checkbox.classList.add('checked');
+                checkbox.innerHTML = '<svg class="icon icon-small" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>';
+                task.classList.add('completed');
+            }
+        }
+
+        function editTask(button) {
+            const task = button.closest('.task-item');
+            currentTask = task;
+            
+            // Populate form with current values
+            const title = task.querySelector('.task-title').textContent;
+            const date = task.getAttribute('data-date');
+            const category = task.getAttribute('data-category');
+            
+            document.getElementById('taskTitle').value = title;
+            document.getElementById('taskDate').value = date;
+            document.getElementById('taskCategory').value = category;
+            document.getElementById('modalTitle').textContent = 'Edit Task';
+            
+            openTaskModal();
+        }
+
+        function deleteTask(button) {
+            if (confirm('Are you sure you want to delete this task?')) {
+                const task = button.closest('.task-item');
+                task.style.animation = 'fadeOut 0.3s ease';
+                setTimeout(() => {
+                    task.remove();
+                }, 300);
+            }
+        }
+
+        // Modal functions
+        function openAddTaskModal() {
+            currentTask = null;
+            document.getElementById('taskForm').reset();
+            document.getElementById('modalTitle').textContent = 'Add New Task';
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('taskDate').value = today;
+            openTaskModal();
+        }
+
+        function openTaskModal() {
+            document.getElementById('taskModal').classList.add('show');
+            document.getElementById('taskTitle').focus();
+        }
+
+        function closeTaskModal() {
+            document.getElementById('taskModal').classList.remove('show');
+            currentTask = null;
+        }
+
+        function saveTask() {
+            const title = document.getElementById('taskTitle').value;
+            const date = document.getElementById('taskDate').value;
+            const time = document.getElementById('taskTime').value;
+            const repeat = document.getElementById('taskRepeat').value;
+            const category = document.getElementById('taskCategory').value;
+            const notes = document.getElementById('taskNotes').value;
+            
+            if (!title || !date) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (currentTask) {
+                // Edit existing task
+                currentTask.querySelector('.task-title').textContent = title;
+                currentTask.setAttribute('data-date', date);
+                currentTask.setAttribute('data-category', category);
+                currentTask.setAttribute('data-title', title.toLowerCase());
+                
+                // Update meta info
+                const metaDate = currentTask.querySelector('.task-date');
+                metaDate.textContent = formatDate(date);
+                
+                const metaRepeat = currentTask.querySelector('.task-repeat');
+                metaRepeat.textContent = repeat.charAt(0).toUpperCase() + repeat.slice(1);
+                
+                const categorySpan = currentTask.querySelector('.task-meta span:last-child');
+                categorySpan.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+                
+            } else {
+                // Add new task
+                createTaskElement(title, date, category, repeat);
+            }
+            
+            closeTaskModal();
+        }
+
+        function createTaskElement(title, date, category, repeat) {
+            const taskList = document.getElementById('taskList');
+            const taskItem = document.createElement('div');
+            taskItem.className = 'task-item fade-in';
+            taskItem.setAttribute('data-category', category);
+            taskItem.setAttribute('data-date', date);
+            taskItem.setAttribute('data-title', title.toLowerCase());
+            
+            // Determine if task is today/overdue
+            const today = new Date().toISOString().split('T')[0];
+            if (date === today) {
+                taskItem.classList.add('today');
+            } else if (date < today) {
+                taskItem.classList.add('overdue');
+            }
+            
+            taskItem.innerHTML = `
+                <div class="task-checkbox" onclick="toggleTask(this)"></div>
+                <div class="task-content">
+                    <div class="task-title">${title}</div>
+                    <div class="task-meta">
+                        <div class="task-date">
+                            <svg class="icon icon-small" viewBox="0 0 24 24">
+                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                            </svg>
+                            ${formatDate(date)}
+                        </div>
+                        <div class="task-repeat">
+                            <svg class="icon icon-small" viewBox="0 0 24 24">
+                                <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
+                            </svg>
+                            ${repeat.charAt(0).toUpperCase() + repeat.slice(1)}
+                        </div>
+                        <span>${category.charAt(0).toUpperCase() + category.slice(1)}</span>
+                    </div>
+                </div>
+                <div class="task-actions">
+                    <button class="task-action" onclick="editTask(this)">
+                        <svg class="icon icon-small" viewBox="0 0 24 24">
+                            <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+                        </svg>
+                    </button>
+                    <button class="task-action delete" onclick="deleteTask(this)">
+                        <svg class="icon icon-small" viewBox="0 0 24 24">
+                            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            taskList.appendChild(taskItem);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const today = new Date();
+            const yesterday = new Date(today.getTime() - 24 * 60 * 60 * 1000);
+            const tomorrow = new Date(today.getTime() + 24 * 60 * 60 * 1000);
+            
+            if (dateString === today.toISOString().split('T')[0]) {
+                return 'Today';
+            } else if (dateString === yesterday.toISOString().split('T')[0]) {
+                return 'Yesterday';
+            } else if (dateString === tomorrow.toISOString().split('T')[0]) {
+                return 'Tomorrow';
+            } else {
+                return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            }
+        }
+
+        function sortTasks(sortBy) {
+            const taskList = document.getElementById('taskList');
+            const tasks = Array.from(taskList.querySelectorAll('.task-item'));
+            
+            tasks.sort((a, b) => {
+                switch(sortBy) {
+                    case 'date':
+                        return new Date(a.getAttribute('data-date')) - new Date(b.getAttribute('data-date'));
+                    case 'title':
+                        return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
+                    case 'priority':
+                        // Priority based on overdue > today > future
+                        const aOverdue = a.classList.contains('overdue');
+                        const bOverdue = b.classList.contains('overdue');
+                        const aToday = a.classList.contains('today');
+                        const bToday = b.classList.contains('today');
+                        
+                        if (aOverdue && !bOverdue) return -1;
+                        if (!aOverdue && bOverdue) return 1;
+                        if (aToday && !bToday) return -1;
+                        if (!aToday && bToday) return 1;
+                        return 0;
+                }
+                return 0;
+            });
+            
+            tasks.forEach(task => taskList.appendChild(task));
+        }
+
+        // Close modal on click outside
+        document.getElementById('taskModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTaskModal();
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && document.getElementById('taskModal').classList.contains('show')) {
+                closeTaskModal();
+            }
+        });
+
+        // Form submission
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            saveTask();
+        });
+
+        // CSS animation for fade out
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(-20px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
