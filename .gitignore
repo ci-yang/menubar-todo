@@ -56,3 +56,5 @@ Network Trash Folder
 Temporary Items
 .apdisk
 .mcp.json
+.claude/settings.local.json
+.claude/agents
