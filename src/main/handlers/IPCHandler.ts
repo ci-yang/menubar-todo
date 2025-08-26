@@ -43,6 +43,7 @@ export class IPCHandler {
     // System handlers
     this.registerHandler(IPC_CHANNELS.SYSTEM_GET_THEME, this.handleGetTheme.bind(this));
     this.registerHandler(IPC_CHANNELS.SYSTEM_QUIT_APP, this.handleQuitApp.bind(this));
+    this.registerHandler('system:get-environment-info', this.handleGetEnvironmentInfo.bind(this));
     
     // Set up store change listeners
     this.setupStoreListeners();
@@ -285,6 +286,10 @@ export class IPCHandler {
   private async handleQuitApp(): Promise<void> {
     const { app } = require('electron');
     app.quit();
+  }
+  
+  private async handleGetEnvironmentInfo(): Promise<any> {
+    return this.storeManager.getEnvironmentInfo();
   }
   
   // ============= Store Listeners =============

@@ -108,6 +108,12 @@ export interface ElectronAPI {
   system: {
     getTheme: () => Promise<'light' | 'dark'>;
     quitApp: () => Promise<void>;
+    getEnvironmentInfo: () => Promise<{
+      isDevelopment: boolean;
+      isPackaged: boolean;
+      storeName: string;
+      storePath: string;
+    }>;
   };
   on: (channel: string, callback: (...args: any[]) => void) => void;
   off: (channel: string, callback: (...args: any[]) => void) => void;

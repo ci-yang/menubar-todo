@@ -18,10 +18,10 @@ export const WINDOW_CONFIG = {
     MAX_HEIGHT: 600
   },
   MAIN: {
-    WIDTH: 800,
-    HEIGHT: 600,
-    MIN_WIDTH: 600,
-    MIN_HEIGHT: 400
+    WIDTH: 1000,
+    HEIGHT: 700,
+    MIN_WIDTH: 800,
+    MIN_HEIGHT: 600
   }
 } as const;
 

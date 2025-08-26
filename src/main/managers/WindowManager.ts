@@ -100,7 +100,7 @@ export class WindowManager {
       minHeight: WINDOW_CONFIG.MAIN.MIN_HEIGHT,
       show: false,
       titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
-      trafficLightPosition: { x: 16, y: 16 },
+      trafficLightPosition: { x: 16, y: 18 },
       vibrancy: 'sidebar',
       webPreferences: {
         preload: join(__dirname, '../preload/index.js'),

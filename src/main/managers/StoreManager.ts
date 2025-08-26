@@ -3,6 +3,8 @@
  * Manages tasks, settings, and provides data migration capabilities
  */
 
+import { app } from 'electron';
+import { is } from '@electron-toolkit/utils';
 import { nanoid } from 'nanoid';
 import { APP_VERSION, DEFAULT_SETTINGS } from '../../shared/constants';
 import type { AppSettings, StoreSchema, ToDoItem } from '../../shared/types';
@@ -13,9 +15,71 @@ type ElectronStore = any;
 export class StoreManager {
   private store: ElectronStore | null = null;
   private listeners: Map<string, Set<Function>> = new Map();
+  private storeName: string;
   
   constructor() {
-    // Store will be initialized asynchronously
+    // Determine store name based on environment
+    // Use different store names for development and production
+    this.storeName = this.getStoreName();
+  }
+  
+  /**
+   * Get the appropriate store name based on environment
+   */
+  private getStoreName(): string {
+    // Check if running in development mode using multiple indicators
+    const isDevelopment = this.isDevelopmentEnvironment();
+    
+    // Use different store names for dev and prod
+    // Adding a suffix to ensure complete separation
+    const storeName = isDevelopment ? 'todolist-data-dev' : 'todolist-data-prod';
+    
+    console.log(`StoreManager: Environment Detection:`);
+    console.log(`  - is.dev: ${is.dev}`);
+    console.log(`  - app.isPackaged: ${app.isPackaged}`);
+    console.log(`  - process.env.NODE_ENV: ${process.env.NODE_ENV}`);
+    console.log(`  - Result: ${isDevelopment ? 'DEVELOPMENT' : 'PRODUCTION'}`);
+    console.log(`  - Store Name: "${storeName}"`);
+    
+    return storeName;
+  }
+  
+  /**
+   * Determine if running in development environment
+   */
+  private isDevelopmentEnvironment(): boolean {
+    // Priority order for environment detection:
+    
+    // 1. First check if app is packaged (most reliable)
+    // Packaged apps are ALWAYS production
+    if (app.isPackaged) {
+      return false;
+    }
+    
+    // 2. Check NODE_ENV explicitly set to production
+    // This handles the preview/build case
+    if (process.env.NODE_ENV === 'production') {
+      return false;
+    }
+    
+    // 3. Check NODE_ENV explicitly set to development
+    if (process.env.NODE_ENV === 'development') {
+      return true;
+    }
+    
+    // 4. Check electron-toolkit utils (may be unreliable in preview)
+    if (is.dev) {
+      return true;
+    }
+    
+    // 5. Check for other dev indicators
+    if (process.env.ELECTRON_IS_DEV === '1') {
+      return true;
+    }
+    
+    // 6. Default to development if not packaged and no clear indicators
+    // This is safer as it prevents accidental production data access
+    return !app.isPackaged;
   }
   
   /**
@@ -23,18 +87,22 @@ export class StoreManager {
    */
   async initialize(): Promise<void> {
     try {
+      console.log('=====================================');
       console.log('StoreManager: Starting initialization...');
+      console.log('=====================================');
       
       // Dynamically import electron-store (ESM module)
-      console.log('StoreManager: Importing electron-store...');
+      console.log('StoreManager: Importing electron-store module...');
       const StoreModule = await import('electron-store');
       const Store = StoreModule.default;
       console.log('StoreManager: electron-store imported successfully');
       
       // Initialize electron-store with schema validation
-      console.log('StoreManager: Creating store instance...');
+      console.log(`StoreManager: Creating store instance...`);
       this.store = new Store<StoreSchema>({
-      name: 'todolist-data',
+      name: this.storeName,
+      // Ensure different file extensions for dev/prod to avoid any conflicts
+      fileExtension: this.isDevelopmentEnvironment() ? 'dev.json' : 'json',
       defaults: {
         tasks: [],
         settings: DEFAULT_SETTINGS,
@@ -101,21 +169,30 @@ export class StoreManager {
       }
     });
       
-      console.log('StoreManager: Store instance created');
+      console.log('StoreManager: Store instance created successfully');
+      console.log(`StoreManager: Store file path: ${this.store.path}`);
       
       // Watch for changes and emit events
       this.setupWatchers();
       
-      // Ensure store is accessible
+      // Ensure store is accessible and log current data count
       const version = this.store.get('version');
       if (version !== APP_VERSION) {
         this.store.set('version', APP_VERSION);
       }
       
+      const tasks = this.store.get('tasks', []);
+      console.log(`StoreManager: Found ${tasks.length} existing tasks in store`);
+      
       // Clean up old completed tasks (older than 30 days)
       this.cleanupOldTasks();
       
+      console.log('=====================================');
       console.log('StoreManager: Initialization complete');
+      console.log(`StoreManager: Environment: ${this.isDevelopmentEnvironment() ? 'DEVELOPMENT' : 'PRODUCTION'}`);
+      console.log(`StoreManager: Store Name: ${this.storeName}`);
+      console.log(`StoreManager: Store Path: ${this.store.path}`);
+      console.log('=====================================')
     } catch (error) {
       console.error('StoreManager: Failed to initialize:', error);
       throw error;
@@ -377,7 +454,65 @@ export class StoreManager {
    */
   getStorePath(): string {
     if (!this.store) throw new Error('Store not initialized');
-    return this.store.path;
+    const path = this.store.path;
+    console.log(`StoreManager: Store file location: ${path}`);
+    return path;
+  }
+  
+  /**
+   * Get current environment info
+   */
+  getEnvironmentInfo(): { 
+    isDevelopment: boolean; 
+    isPackaged: boolean; 
+    storeName: string; 
+    storePath: string;
+    nodeEnv: string | undefined;
+    electronIsDev: string | undefined;
+  } {
+    const isDevelopment = this.isDevelopmentEnvironment();
+    return {
+      isDevelopment,
+      isPackaged: app.isPackaged,
+      storeName: this.storeName,
+      storePath: this.store ? this.store.path : 'Not initialized',
+      nodeEnv: process.env.NODE_ENV,
+      electronIsDev: process.env.ELECTRON_IS_DEV
+    };
+  }
+  
+  /**
+   * Clear all data from the store (useful for development/testing)
+   */
+  clearAllData(): void {
+    if (!this.store) throw new Error('Store not initialized');
+    
+    // Only allow in development mode by default
+    if (!this.isDevelopmentEnvironment()) {
+      console.warn('StoreManager: Attempted to clear data in production mode - operation blocked');
+      throw new Error('Cannot clear data in production mode');
+    }
+    
+    console.log('StoreManager: Clearing all data from store...');
+    this.store.clear();
+    
+    // Re-initialize with defaults
+    this.store.set('tasks', []);
+    this.store.set('settings', DEFAULT_SETTINGS);
+    this.store.set('version', APP_VERSION);
+    
+    console.log('StoreManager: All data cleared and defaults restored');
+  }
+  
+  /**
+   * Reset to default settings (keeps tasks)
+   */
+  resetSettings(): void {
+    if (!this.store) throw new Error('Store not initialized');
+    
+    console.log('StoreManager: Resetting settings to defaults...');
+    this.store.set('settings', DEFAULT_SETTINGS);
+    console.log('StoreManager: Settings reset complete');
   }
   
   /**

@@ -14,7 +14,8 @@ const isValidChannel = (channel: string): boolean => {
          channel.startsWith('tasks:') || 
          channel.startsWith('settings:') ||
          channel.startsWith('theme:') ||
-         channel.startsWith('viewMode:');
+         channel.startsWith('viewMode:') ||
+         channel.startsWith('system:');
 };
 
 // Create the API object to expose
@@ -61,7 +62,8 @@ const api: ElectronAPI = {
   // System operations
   system: {
     getTheme: () => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_GET_THEME),
-    quitApp: () => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_QUIT_APP)
+    quitApp: () => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM_QUIT_APP),
+    getEnvironmentInfo: () => ipcRenderer.invoke('system:get-environment-info')
   },
   
   // Event listeners (filtered for security)

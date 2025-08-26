@@ -10,8 +10,6 @@ import { StoreManager } from './managers/StoreManager';
 import { IPCHandler } from './handlers/IPCHandler';
 import { WindowManager } from './managers/WindowManager';
 import { SecurityManager } from './managers/SecurityManager';
-import { seedDataIfEmpty } from './utils/seedData';
-
 // Handle creating/removing shortcuts on Windows when installing/uninstalling
 // This will be handled by electron-builder
 
@@ -46,11 +44,6 @@ async function initializeApp(): Promise<void> {
     storeManager = new StoreManager();
     await storeManager.initialize();
     console.log('Store manager initialized');
-    
-    // Seed sample data if empty (for development)
-    if (is.dev) {
-      seedDataIfEmpty(storeManager);
-    }
     
     // Initialize window manager
     console.log('Initializing window manager...');
