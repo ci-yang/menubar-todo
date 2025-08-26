@@ -12,7 +12,7 @@ extraResources:
   - from: assets
     to: assets
 mac:
-  icon: build/icon.icns
+  icon: assets/icons/app.icns
   category: public.app-category.productivity
   hardenedRuntime: true
   gatekeeperAssess: false

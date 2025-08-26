@@ -90,16 +90,16 @@ export class MenuBarManager {
     
     if (isDev) {
       // In development with electron-vite, assets are in the root directory
-      basePath = join(process.cwd(), 'assets/icons');
+      basePath = join(process.cwd(), 'assets/icons/menubar');
     } else {
       // In production, use the resources path
-      basePath = join(process.resourcesPath, 'assets/icons');
+      basePath = join(process.resourcesPath, 'assets/icons/menubar');
     }
     
     if (process.platform === 'darwin') {
       // macOS uses Template images (16x16 and 32x32 @2x)
       // The system will automatically select @2x version on retina displays
-      const iconPath = join(basePath, 'trayTemplate.png');
+      const iconPath = join(basePath, 'menubarTemplate.png');
       console.log('Tray icon path:', iconPath);
       return iconPath;
     } else if (process.platform === 'win32') {

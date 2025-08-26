@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu Bar Popover Wireframe - macOS To-Do App</title>
+    <title>MenuBar Todo - Popover Wireframe</title>
     <style>
         /* Design Tokens */
         :root {
@@ -96,9 +96,9 @@
             position: relative;
         }
 
-        /* Header Section - 48px */
+        /* Header Section - 44px */
         .header {
-            height: 48px;
+            height: 44px;
             background: var(--bg-primary);
             border-bottom: 1px solid var(--border-secondary);
             display: flex;
@@ -108,57 +108,107 @@
             flex-shrink: 0;
         }
 
-        /* Segmented Control */
-        .segmented-control {
-            display: flex;
-            background: var(--bg-secondary);
-            border-radius: var(--radius-md);
-            padding: 2px;
-            gap: 1px;
+        /* App Title */
+        .app-title {
+            font-size: 15px;
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
         }
 
-        .segment-button {
-            padding: var(--space-1) var(--space-3);
-            border: none;
-            background: transparent;
+        /* Header Right Section */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        /* View Badge */
+        .view-badge {
+            padding: 3px 10px;
+            background: var(--bg-secondary);
             color: var(--text-secondary);
             font-size: var(--font-size-sm);
             font-weight: var(--font-weight-medium);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
+            border-radius: 10px;
+            cursor: context-menu;
+            user-select: none;
             transition: all var(--transition-fast);
-            min-width: 52px;
-            text-align: center;
         }
 
-        .segment-button:hover {
+        .view-badge:hover {
             background: var(--bg-tertiary);
-        }
-
-        .segment-button.active {
-            background: var(--bg-primary);
             color: var(--text-primary);
-            box-shadow: var(--shadow-light);
         }
 
-        /* Settings Button */
-        .settings-button {
-            width: 24px;
-            height: 24px;
+        /* Theme Toggle Button */
+        .theme-button {
+            width: 28px;
+            height: 28px;
             border: none;
-            background: none;
+            background: transparent;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: var(--radius-sm);
+            border-radius: var(--radius-md);
             color: var(--text-secondary);
             transition: all var(--transition-fast);
         }
 
-        .settings-button:hover {
+        .theme-button:hover {
             background: var(--bg-secondary);
             color: var(--text-primary);
+        }
+
+        .theme-button svg {
+            width: 16px;
+            height: 16px;
+            transition: transform var(--transition-normal);
+        }
+
+        .theme-button:hover svg {
+            transform: rotate(20deg);
+        }
+
+        /* Context Menu */
+        .context-menu {
+            position: absolute;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: none;
+            min-width: 120px;
+        }
+
+        .context-menu.show {
+            display: block;
+        }
+
+        .context-menu-item {
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: var(--font-size-sm);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background var(--transition-fast);
+        }
+
+        .context-menu-item:hover {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .context-menu-item.active::after {
+            content: '✓';
+            font-weight: bold;
+            margin-left: var(--space-2);
         }
 
         /* Content Area - 380px */
@@ -412,6 +462,18 @@
             right: -60px;
         }
 
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .annotation.content-height {
             top: 50%;
             right: -80px;
@@ -430,21 +492,42 @@
 
     <div class="popover-container">
         <!-- Annotations for dimensions -->
-        <div class="annotation header-height">48px</div>
-        <div class="annotation content-height">380px</div>
+        <div class="annotation header-height">44px</div>
+        <div class="annotation content-height">384px</div>
         <div class="annotation footer-height">52px</div>
 
         <!-- Header Section -->
         <header class="header">
-            <div class="segmented-control">
-                <button class="segment-button active" data-view="daily">Daily</button>
-                <button class="segment-button" data-view="weekly">Weekly</button>
-                <button class="segment-button" data-view="monthly">Monthly</button>
+            <div class="app-title">MenuBar Todo</div>
+            <div class="header-right">
+                <div class="view-badge" id="viewBadge" title="Right-click to change view">Daily</div>
+                <button class="theme-button" id="themeToggle" title="Toggle dark mode">
+                    <!-- Sun icon for light mode -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon icon for dark mode -->
+                    <svg class="moon-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
             </div>
-            <button class="settings-button" title="Settings">
-                ⚙️
-            </button>
         </header>
+
+        <!-- Context Menu for View Switching -->
+        <div class="context-menu" id="contextMenu">
+            <div class="context-menu-item active" data-view="daily">Daily View</div>
+            <div class="context-menu-item" data-view="weekly">Weekly View</div>
+            <div class="context-menu-item" data-view="monthly">Monthly View</div>
+        </div>
 
         <!-- Content Area -->
         <main class="content-area">
@@ -543,6 +626,14 @@
     </div>
 
     <script>
+        // Current view state
+        let currentView = 'daily';
+        const viewLabels = {
+            daily: 'Daily',
+            weekly: 'Weekly',
+            monthly: 'Monthly'
+        };
+
         // Theme management
         function toggleTheme() {
             const body = document.body;
@@ -550,23 +641,52 @@
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             body.setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
+            
+            // Update theme button icon
+            const themeButton = document.getElementById('themeToggle');
+            const sunIcon = themeButton.querySelector('.sun-icon');
+            const moonIcon = themeButton.querySelector('.moon-icon');
+            
+            if (newTheme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                themeButton.title = 'Switch to light mode';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+                themeButton.title = 'Switch to dark mode';
+            }
         }
 
         // Initialize theme from localStorage
         function initializeTheme() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.body.setAttribute('data-theme', savedTheme);
+            
+            // Set initial icon state
+            const themeButton = document.getElementById('themeToggle');
+            const sunIcon = themeButton.querySelector('.sun-icon');
+            const moonIcon = themeButton.querySelector('.moon-icon');
+            
+            if (savedTheme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+                themeButton.title = 'Switch to light mode';
+            }
         }
 
         // View switching functionality
         function switchView(viewName) {
-            // Update segment buttons
-            const segments = document.querySelectorAll('.segment-button');
-            segments.forEach(segment => {
-                segment.classList.remove('active');
-                if (segment.getAttribute('data-view') === viewName) {
-                    segment.classList.add('active');
-                }
+            currentView = viewName;
+            
+            // Update view badge
+            const viewBadge = document.getElementById('viewBadge');
+            viewBadge.textContent = viewLabels[viewName];
+            
+            // Update context menu active state
+            const menuItems = document.querySelectorAll('.context-menu-item');
+            menuItems.forEach(item => {
+                item.classList.toggle('active', item.getAttribute('data-view') === viewName);
             });
 
             // Update view content
@@ -604,14 +724,42 @@
         document.addEventListener('DOMContentLoaded', function() {
             initializeTheme();
 
-            // Segment control listeners
-            const segments = document.querySelectorAll('.segment-button');
-            segments.forEach(segment => {
-                segment.addEventListener('click', function() {
+            // View badge right-click context menu
+            const viewBadge = document.getElementById('viewBadge');
+            const contextMenu = document.getElementById('contextMenu');
+            
+            viewBadge.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                
+                // Position context menu
+                const rect = viewBadge.getBoundingClientRect();
+                contextMenu.style.top = (rect.bottom + 4) + 'px';
+                contextMenu.style.left = rect.left + 'px';
+                
+                // Show menu
+                contextMenu.classList.add('show');
+            });
+            
+            // Context menu item clicks
+            const menuItems = document.querySelectorAll('.context-menu-item');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
                     const viewName = this.getAttribute('data-view');
                     switchView(viewName);
+                    contextMenu.classList.remove('show');
                 });
             });
+            
+            // Close context menu when clicking elsewhere
+            document.addEventListener('click', function(e) {
+                if (!contextMenu.contains(e.target) && e.target !== viewBadge) {
+                    contextMenu.classList.remove('show');
+                }
+            });
+            
+            // Theme toggle button
+            const themeButton = document.getElementById('themeToggle');
+            themeButton.addEventListener('click', toggleTheme);
 
             // Task item listeners
             const taskItems = document.querySelectorAll('.task-item');
@@ -636,35 +784,32 @@
             manageButton.addEventListener('click', function() {
                 alert('Opening main window...');
             });
-
-            // Settings button listener
-            const settingsButton = document.querySelector('.settings-button');
-            settingsButton.addEventListener('click', function() {
-                alert('Opening settings...');
-            });
         });
 
         // Keyboard navigation
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
-                alert('Popover would close now');
+                const contextMenu = document.getElementById('contextMenu');
+                if (contextMenu.classList.contains('show')) {
+                    contextMenu.classList.remove('show');
+                } else {
+                    alert('Popover would close now');
+                }
             }
             
-            // Tab navigation between views
-            if (event.key === 'Tab' && event.shiftKey) {
-                event.preventDefault();
-                const activeSegment = document.querySelector('.segment-button.active');
-                const segments = Array.from(document.querySelectorAll('.segment-button'));
-                const currentIndex = segments.indexOf(activeSegment);
-                const prevIndex = currentIndex > 0 ? currentIndex - 1 : segments.length - 1;
-                switchView(segments[prevIndex].getAttribute('data-view'));
-            } else if (event.key === 'Tab' && !event.shiftKey && event.target.classList.contains('segment-button')) {
-                event.preventDefault();
-                const activeSegment = document.querySelector('.segment-button.active');
-                const segments = Array.from(document.querySelectorAll('.segment-button'));
-                const currentIndex = segments.indexOf(activeSegment);
-                const nextIndex = currentIndex < segments.length - 1 ? currentIndex + 1 : 0;
-                switchView(segments[nextIndex].getAttribute('data-view'));
+            // Quick keyboard shortcuts for view switching
+            if (event.metaKey || event.ctrlKey) {
+                switch(event.key) {
+                    case '1':
+                        switchView('daily');
+                        break;
+                    case '2':
+                        switchView('weekly');
+                        break;
+                    case '3':
+                        switchView('monthly');
+                        break;
+                }
             }
         });
     </script>
